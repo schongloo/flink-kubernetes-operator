@@ -124,6 +124,7 @@ jobs:
     runs-on: ubuntu-latest
     name: maven build
     strategy:
+      fail-fast: false
       matrix:
         java-version: [ 17, 21 ]
     steps:
@@ -166,6 +167,7 @@ jobs:
   e2e_smoke_test:
     name: Smoke test
     strategy:
+      fail-fast: false
       matrix:
         http-client: [ "okhttp", "jdk", "jetty", "vertx" ]
         java-version: [ "17", "21" ]
@@ -187,6 +189,7 @@ jobs:
     name: Java runtimes smoke test
     needs: e2e_smoke_test
     strategy:
+      fail-fast: false
       matrix:
         http-client: [ "okhttp" ]
         java-version: [ "17"]
@@ -206,6 +209,7 @@ jobs:
     name: Alternative namespace tests
     needs: e2e_smoke_test
     strategy:
+      fail-fast: false
       matrix:
         flink-version:
           - "v2_2"
@@ -240,6 +244,7 @@ jobs:
   e2e_ci:
     needs: e2e_smoke_test
     strategy:
+      fail-fast: false
       matrix:
         flink-version:
           - "v2_2"
@@ -273,6 +278,7 @@ jobs:
     name: Logging framework tests
     needs: e2e_smoke_test
     strategy:
+      fail-fast: false
       matrix:
         flink-version:
           - "v2_2"
